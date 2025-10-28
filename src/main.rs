@@ -4,15 +4,10 @@ mod utils;
 mod error;
 mod handler;
 
-use actix_web::{get, web, App, HttpServer, Responder};
-use dotenv::dotenv;
 use crate::handler::document_processor_handler::document_processor_handler;
 use crate::service::document_processor_service::DocumentProcessorService;
-
-#[get("/")]
-async fn hello() -> impl Responder {
-    "Hello world"
-}
+use actix_web::{web, App, HttpServer};
+use dotenv::dotenv;
 
 #[actix_web::main]
 async fn main()-> std::io::Result<()> {
